@@ -1,850 +1,952 @@
-## List of Experiments
+## 1. Character Count Framing
 
-1. Dynamic Memory Allocation using malloc()
-2. Dynamic Memory Allocation using calloc()
-3. Array of Structures, Passing Structures to Function & Structure Pointers
-4. Linear Search
-5. Binary Search
-6. Bubble Sort, Selection Sort & Insertion Sort
-7. Quick Sort
-8. Stack using Array
-9. Linear Queue using Array
-10. Binary Search Tree – Inorder, Preorder & Postorder
-11. Graph – Depth First Search (DFS) & Breadth First Search (BFS)
+**Aim:** Implement the framing method using Character Count.
 
----
-
-## Experiment 1: Dynamic Memory Allocation using malloc()
-
-### Program
+### C Program
 
 ```c
 #include <stdio.h>
-#include <stdlib.h>
+#include <string.h>
 
 int main()
 {
-    int n, i, *p;
+    char data[100];
+    int length, i;
 
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
+    printf("Enter the data: ");
+    scanf("%99s", data);
 
-    p = (int*)malloc(n * sizeof(int));
+    length = strlen(data) + 1;
 
-    if(p == NULL)
+    printf("\nCharacter Count Framing:\n");
+    printf("Frame: %d", length);
+
+    for (i = 0; data[i] != '\0'; i++)
     {
-        printf("Memory not allocated");
-        return 0;
+        printf(" %c", data[i]);
     }
 
-    printf("Enter elements:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &p[i]);
-
-    printf("Elements are:\n");
-    for(i = 0; i < n; i++)
-        printf("%d ", p[i]);
-
-    free(p);
-    return 0;
-}
-```
-
-### Output
-
-```text
-Enter number of elements: 3
-Enter elements:
-10 20 30
-Elements are:
-10 20 30
-```
-
----
-
-## Experiment 2: Dynamic Memory Allocation using calloc()
-
-### Program
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-int main()
-{
-    int n, i, *p;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    p = (int*)calloc(n, sizeof(int));
-
-    if(p == NULL)
-    {
-        printf("Memory not allocated");
-        return 0;
-    }
-
-    printf("Enter elements:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &p[i]);
-
-    printf("Elements are:\n");
-    for(i = 0; i < n; i++)
-        printf("%d ", p[i]);
-
-    free(p);
-    return 0;
-}
-```
-
-### Output
-
-```text
-Enter number of elements: 3
-Enter elements:
-5 10 15
-Elements are:
-5 10 15
-```
-
----
-
-## Experiment 3: Array of Structures, Passing Structures to Function & Structure Pointers
-
-### Program
-
-```c
-#include <stdio.h>
-
-struct Student
-{
-    int roll;
-    char name[20];
-    float marks;
-};
-
-void display(struct Student s)
-{
-    printf("\nRoll No: %d", s.roll);
-    printf("\nName: %s", s.name);
-    printf("\nMarks: %.2f", s.marks);
-}
-
-int main()
-{
-    struct Student s[2];
-    struct Student *p;
-    int i;
-
-    for(i = 0; i < 2; i++)
-    {
-        printf("Enter roll, name and marks:\n");
-        scanf("%d %19s %f",
-              &s[i].roll, s[i].name, &s[i].marks);
-    }
-
-    p = s;
-
-    for(i = 0; i < 2; i++)
-        display(*(p+i));
+    printf("\nTotal frame length: %d bytes\n", length);
 
     return 0;
 }
 ```
 
-### Output
+### Sample Output
 
 ```text
-Enter roll, name and marks:
-1 Om 85
-Enter roll, name and marks:
-2 Raj 90
+Enter the data: HELLO
 
-Roll No: 1
-Name: Om
-Marks: 85.00
-Roll No: 2
-Name: Raj
-Marks: 90.00
+Character Count Framing:
+Frame: 6 H E L L O
+Total frame length: 6 bytes
 ```
 
 ---
 
-## Experiment 4: Linear Search
+## 2. Bit Stuffing
 
-### Program
+**Aim:** Implement the framing method using Bit Stuffing.
+
+### C Program
 
 ```c
 #include <stdio.h>
+#include <string.h>
 
 int main()
 {
-    int a[50], n, key, i, found = 0;
+    char data[100], stuffed[200];
+    int i, j = 0, count = 0;
 
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
+    printf("Enter the data bits: ");
+    scanf("%99s", data);
 
-    printf("Enter array elements:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &a[i]);
-
-    printf("Enter element to search: ");
-    scanf("%d", &key);
-
-    for(i = 0; i < n; i++)
+    for (i = 0; data[i] != '\0'; i++)
     {
-        if(a[i] == key)
+        if (data[i] != '0' && data[i] != '1')
         {
-            printf("Element found at position %d", i+1);
-            found = 1;
-            break;
+            printf("Invalid input!\n");
+            return 1;
         }
-    }
 
-    if(found == 0)
-        printf("Element not found");
+        stuffed[j++] = data[i];
 
-    return 0;
-}
-```
-
-### Output
-
-```text
-Enter number of elements: 5
-Enter array elements:
-10 20 30 40 50
-Enter element to search: 30
-Element found at position 3
-```
-
----
-
-## Experiment 5: Binary Search
-
-### Program
-
-```c
-#include <stdio.h>
-
-int main()
-{
-    int a[50], n, key, low, high, mid, i;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter sorted array elements:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &a[i]);
-
-    printf("Enter element to search: ");
-    scanf("%d", &key);
-
-    low = 0;
-    high = n - 1;
-
-    while(low <= high)
-    {
-        mid = (low + high) / 2;
-
-        if(a[mid] == key)
+        if (data[i] == '1')
         {
-            printf("Element found at position %d", mid+1);
-            return 0;
+            count++;
+
+            if (count == 5)
+            {
+                stuffed[j++] = '0';
+                count = 0;
+            }
         }
-        else if(key < a[mid])
-            high = mid - 1;
         else
-            low = mid + 1;
+        {
+            count = 0;
+        }
     }
 
-    printf("Element not found");
+    stuffed[j] = '\0';
+
+    printf("\nOriginal Data : %s", data);
+    printf("\nStuffed Data  : %s", stuffed);
+    printf("\nFramed Data   : 01111110%s01111110\n", stuffed);
 
     return 0;
 }
 ```
 
-### Output
+### Sample Output
 
 ```text
-Enter number of elements: 5
-Enter sorted array elements:
-10 20 30 40 50
-Enter element to search: 40
-Element found at position 4
+Enter the data bits: 111110111111
+
+Original Data : 111110111111
+Stuffed Data  : 11111001111101
+Framed Data   : 011111101111100111110101111110
 ```
 
 ---
 
-## Experiment 6: Bubble Sort, Selection Sort & Insertion Sort
+## 3. Character Stuffing
 
-### Program
+**Aim:** Implement the framing method using Character Stuffing.
+
+### C Program
 
 ```c
 #include <stdio.h>
 
 int main()
 {
-    int a[50], b[50], c[50], d[50];
-    int n, i, j, temp, min, key;
+    char data[100], stuffed[202];
+    char FLAG = 'F', ESC = 'E';
+    int i, j = 0;
 
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
+    printf("Enter the data: ");
+    scanf("%99s", data);
 
-    printf("Enter array elements:\n");
-    for(i = 0; i < n; i++)
+    stuffed[j++] = FLAG;
+
+    for (i = 0; data[i] != '\0'; i++)
     {
-        scanf("%d", &a[i]);
-        b[i] = c[i] = d[i] = a[i];
+        if (data[i] == FLAG || data[i] == ESC)
+        {
+            stuffed[j++] = ESC;
+        }
+
+        stuffed[j++] = data[i];
     }
 
-    // Bubble Sort
-    for(i = 0; i < n-1; i++)
+    stuffed[j++] = FLAG;
+    stuffed[j] = '\0';
+
+    printf("\nOriginal Data : %s", data);
+    printf("\nStuffed Frame : %s\n", stuffed);
+
+    return 0;
+}
+```
+
+### Sample Output
+
+```text
+Enter the data: ABFCDE
+
+Original Data : ABFCDE
+Stuffed Frame : FABEFCDEF
+```
+
+---
+
+## 4. Cyclic Redundancy Check (CRC)
+
+**Aim:** Implement Error Detection using CRC.
+
+### C Program
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char data[100], gen[30], temp[130], crc[30];
+    int i, j, n, m;
+
+    printf("Enter data bits: ");
+    scanf("%99s", data);
+
+    printf("Enter generator polynomial: ");
+    scanf("%29s", gen);
+
+    n = strlen(data);
+    m = strlen(gen);
+
+    if (m < 2)
     {
-        for(j = 0; j < n-i-1; j++)
+        printf("Invalid generator polynomial!\n");
+        return 1;
+    }
+
+    strcpy(temp, data);
+
+    for (i = 0; i < m - 1; i++)
+    {
+        temp[n + i] = '0';
+    }
+
+    temp[n + m - 1] = '\0';
+
+    for (i = 0; i < n; i++)
+    {
+        if (temp[i] == '1')
         {
-            if(b[j] > b[j+1])
+            for (j = 0; j < m; j++)
             {
-                temp = b[j];
-                b[j] = b[j+1];
-                b[j+1] = temp;
+                temp[i + j] =
+                    (temp[i + j] == gen[j]) ? '0' : '1';
             }
         }
     }
 
-    // Selection Sort
-    for(i = 0; i < n-1; i++)
+    for (i = 0; i < m - 1; i++)
     {
-        min = i;
-
-        for(j = i+1; j < n; j++)
-        {
-            if(c[j] < c[min])
-                min = j;
-        }
-
-        temp = c[i];
-        c[i] = c[min];
-        c[min] = temp;
+        crc[i] = temp[n + i];
     }
 
-    // Insertion Sort
-    for(i = 1; i < n; i++)
-    {
-        key = d[i];
-        j = i-1;
+    crc[m - 1] = '\0';
 
-        while(j >= 0 && d[j] > key)
-        {
-            d[j+1] = d[j];
-            j--;
-        }
-
-        d[j+1] = key;
-    }
-
-    printf("\nBubble Sort: ");
-    for(i = 0; i < n; i++)
-        printf("%d ", b[i]);
-
-    printf("\nSelection Sort: ");
-    for(i = 0; i < n; i++)
-        printf("%d ", c[i]);
-
-    printf("\nInsertion Sort: ");
-    for(i = 0; i < n; i++)
-        printf("%d ", d[i]);
+    printf("\nOriginal Data: %s", data);
+    printf("\nCRC Remainder: %s", crc);
+    printf("\nTransmitted Frame: %s%s\n", data, crc);
 
     return 0;
 }
 ```
 
-### Output
+### Sample Output
 
 ```text
-Enter number of elements: 5
-Enter array elements:
-5 3 4 1 2
+Enter data bits: 1101
+Enter generator polynomial: 1011
 
-Bubble Sort: 1 2 3 4 5
-Selection Sort: 1 2 3 4 5
-Insertion Sort: 1 2 3 4 5
+Original Data: 1101
+CRC Remainder: 001
+Transmitted Frame: 1101001
 ```
 
 ---
 
-## Experiment 7: Quick Sort
+## 5. Hamming Code
 
-### Program
+**Aim:** Implement Error Detection and Correction using Hamming Code.
+
+### C Program
 
 ```c
 #include <stdio.h>
 
-void quicksort(int a[], int low, int high)
+int main()
 {
-    int i, j, pivot, temp;
+    int h[8] = {0};
+    int d1, d2, d3, d4;
+    int p1, p2, p4;
+    int i, error;
 
-    if(low < high)
+    printf("Enter 4 data bits: ");
+    scanf("%1d%1d%1d%1d", &d1, &d2, &d3, &d4);
+
+    h[3] = d1;
+    h[5] = d2;
+    h[6] = d3;
+    h[7] = d4;
+
+    h[1] = h[3] ^ h[5] ^ h[7];
+    h[2] = h[3] ^ h[6] ^ h[7];
+    h[4] = h[5] ^ h[6] ^ h[7];
+
+    printf("\nGenerated Hamming Code: ");
+
+    for (i = 1; i <= 7; i++)
     {
-        pivot = a[low];
-        i = low;
-        j = high;
+        printf("%d", h[i]);
+    }
 
-        while(i < j)
+    printf("\nEnter received 7-bit code: ");
+
+    for (i = 1; i <= 7; i++)
+    {
+        scanf("%1d", &h[i]);
+    }
+
+    p1 = h[1] ^ h[3] ^ h[5] ^ h[7];
+    p2 = h[2] ^ h[3] ^ h[6] ^ h[7];
+    p4 = h[4] ^ h[5] ^ h[6] ^ h[7];
+
+    error = p1 + (p2 * 2) + (p4 * 4);
+
+    printf("\nSyndrome: %d", error);
+
+    if (error == 0)
+    {
+        printf("\nNo error detected.\n");
+    }
+    else
+    {
+        printf("\nError detected at position: %d", error);
+
+        h[error] = h[error] ^ 1;
+
+        printf("\nCorrected Hamming Code: ");
+
+        for (i = 1; i <= 7; i++)
         {
-            while(a[i] <= pivot && i < high)
-                i++;
-
-            while(a[j] > pivot)
-                j--;
-
-            if(i < j)
-            {
-                temp = a[i];
-                a[i] = a[j];
-                a[j] = temp;
-            }
+            printf("%d", h[i]);
         }
 
-        temp = a[low];
-        a[low] = a[j];
-        a[j] = temp;
-
-        quicksort(a, low, j-1);
-        quicksort(a, j+1, high);
+        printf("\n");
     }
-}
-
-int main()
-{
-    int a[50], n, i;
-
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
-
-    printf("Enter array elements:\n");
-    for(i = 0; i < n; i++)
-        scanf("%d", &a[i]);
-
-    quicksort(a, 0, n-1);
-
-    printf("Sorted array:\n");
-    for(i = 0; i < n; i++)
-        printf("%d ", a[i]);
 
     return 0;
 }
 ```
 
-### Output
+### Sample Output
 
 ```text
-Enter number of elements: 5
-Enter array elements:
-5 2 8 1 3
-Sorted array:
-1 2 3 5 8
+Enter 4 data bits: 1011
+
+Generated Hamming Code: 0110011
+Enter received 7-bit code: 0110011
+
+Syndrome: 0
+No error detected.
 ```
 
 ---
 
-## Experiment 8: Stack using Array
+## 6. Classful IP Addressing
 
-### Program
+**Aim:** Implement Classful IP Addressing and identify the IP address class.
 
-```c
-#include <stdio.h>
-#define MAX 5
-
-int stack[MAX];
-int top = -1;
-
-void push()
-{
-    int x;
-
-    if(top == MAX-1)
-        printf("Stack Overflow\n");
-    else
-    {
-        printf("Enter element: ");
-        scanf("%d", &x);
-        stack[++top] = x;
-    }
-}
-
-void pop()
-{
-    if(top == -1)
-        printf("Stack Underflow\n");
-    else
-        printf("Deleted element: %d\n", stack[top--]);
-}
-
-void display()
-{
-    int i;
-
-    if(top == -1)
-        printf("Stack is empty\n");
-    else
-    {
-        for(i = top; i >= 0; i--)
-            printf("%d\n", stack[i]);
-    }
-}
-
-int main()
-{
-    int ch;
-
-    do
-    {
-        printf("\n1.Push 2.Pop 3.Display 4.Exit");
-        printf("\nEnter choice: ");
-        scanf("%d", &ch);
-
-        switch(ch)
-        {
-            case 1: push(); break;
-            case 2: pop(); break;
-            case 3: display(); break;
-            case 4: printf("Exit"); break;
-            default: printf("Invalid choice");
-        }
-
-    } while(ch != 4);
-
-    return 0;
-}
-```
-
-### Output
-
-```text
-1.Push 2.Pop 3.Display 4.Exit
-Enter choice: 1
-Enter element: 10
-
-Enter choice: 1
-Enter element: 20
-
-Enter choice: 3
-20
-10
-```
-
----
-
-## Experiment 9A: Linear Queue using Array
-
-### Program
-
-```c
-#include <stdio.h>
-#define MAX 5
-
-int queue[MAX];
-int front = -1, rear = -1;
-
-void insert()
-{
-    int x;
-
-    if(rear == MAX-1)
-        printf("Queue Overflow\n");
-    else
-    {
-        printf("Enter element: ");
-        scanf("%d", &x);
-
-        if(front == -1)
-            front = 0;
-
-        queue[++rear] = x;
-    }
-}
-
-void delete()
-{
-    if(front == -1 || front > rear)
-        printf("Queue Underflow\n");
-    else
-    {
-        printf("Deleted element: %d\n", queue[front]);
-        front++;
-
-        if(front > rear)
-            front = rear = -1;
-    }
-}
-
-void display()
-{
-    int i;
-
-    if(front == -1)
-        printf("Queue is empty\n");
-    else
-    {
-        for(i = front; i <= rear; i++)
-            printf("%d ", queue[i]);
-    }
-}
-
-int main()
-{
-    int ch;
-
-    do
-    {
-        printf("\n1.Insert 2.Delete 3.Display 4.Exit");
-        printf("\nEnter choice: ");
-        scanf("%d", &ch);
-
-        switch(ch)
-        {
-            case 1: insert(); break;
-            case 2: delete(); break;
-            case 3: display(); break;
-            case 4: printf("Exit"); break;
-            default: printf("Invalid choice");
-        }
-
-    } while(ch != 4);
-
-    return 0;
-}
-```
-
-### Output
-
-```text
-1.Insert 2.Delete 3.Display 4.Exit
-Enter choice: 1
-Enter element: 10
-
-Enter choice: 1
-Enter element: 20
-
-Enter choice: 3
-10 20
-```
-
----
-
-## Experiment 12: Binary Search Tree – Inorder, Preorder & Postorder
-
-### Program
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-struct node
-{
-    int data;
-    struct node *left, *right;
-};
-
-struct node* create(int value)
-{
-    struct node *newnode;
-
-    newnode = (struct node*)malloc(sizeof(struct node));
-
-    newnode->data = value;
-    newnode->left = NULL;
-    newnode->right = NULL;
-
-    return newnode;
-}
-
-struct node* insert(struct node *root, int value)
-{
-    if(root == NULL)
-        return create(value);
-
-    if(value < root->data)
-        root->left = insert(root->left, value);
-    else if(value > root->data)
-        root->right = insert(root->right, value);
-
-    return root;
-}
-
-void inorder(struct node *root)
-{
-    if(root != NULL)
-    {
-        inorder(root->left);
-        printf("%d ", root->data);
-        inorder(root->right);
-    }
-}
-
-void preorder(struct node *root)
-{
-    if(root != NULL)
-    {
-        printf("%d ", root->data);
-        preorder(root->left);
-        preorder(root->right);
-    }
-}
-
-void postorder(struct node *root)
-{
-    if(root != NULL)
-    {
-        postorder(root->left);
-        postorder(root->right);
-        printf("%d ", root->data);
-    }
-}
-
-int main()
-{
-    struct node *root = NULL;
-    int n, i, x;
-
-    printf("Enter number of nodes: ");
-    scanf("%d", &n);
-
-    for(i = 0; i < n; i++)
-    {
-        printf("Enter value: ");
-        scanf("%d", &x);
-        root = insert(root, x);
-    }
-
-    printf("\nInorder: ");
-    inorder(root);
-
-    printf("\nPreorder: ");
-    preorder(root);
-
-    printf("\nPostorder: ");
-    postorder(root);
-
-    return 0;
-}
-```
-
-### Output
-
-```text
-Enter number of nodes: 5
-Enter value: 50
-Enter value: 30
-Enter value: 70
-Enter value: 20
-Enter value: 40
-
-Inorder: 20 30 40 50 70
-Preorder: 50 30 20 40 70
-Postorder: 20 40 30 70 50
-```
-
----
-
-## Experiment 13: Graph – Depth First Search (DFS) & Breadth First Search (BFS)
-
-### Program
+### C Program
 
 ```c
 #include <stdio.h>
 
-int a[10][10], visited[10], n;
-
-void DFS(int v)
-{
-    int i;
-
-    printf("%d ", v);
-    visited[v] = 1;
-
-    for(i = 0; i < n; i++)
-    {
-        if(a[v][i] == 1 && visited[i] == 0)
-            DFS(i);
-    }
-}
-
-void BFS(int v)
-{
-    int q[10], front = 0, rear = 0;
-    int i;
-
-    for(i = 0; i < n; i++)
-        visited[i] = 0;
-
-    q[rear++] = v;
-    visited[v] = 1;
-
-    while(front < rear)
-    {
-        v = q[front++];
-        printf("%d ", v);
-
-        for(i = 0; i < n; i++)
-        {
-            if(a[v][i] == 1 && visited[i] == 0)
-            {
-                q[rear++] = i;
-                visited[i] = 1;
-            }
-        }
-    }
-}
-
 int main()
 {
-    int i, j, start;
+    int a, b, c, d;
 
-    printf("Enter number of vertices: ");
-    scanf("%d", &n);
+    printf("Enter IP Address (e.g. 192.168.1.10): ");
+    scanf("%d.%d.%d.%d", &a, &b, &c, &d);
 
-    printf("Enter adjacency matrix:\n");
-
-    for(i = 0; i < n; i++)
+    if (a < 0 || a > 255 || b < 0 || b > 255 ||
+        c < 0 || c > 255 || d < 0 || d > 255)
     {
-        for(j = 0; j < n; j++)
-            scanf("%d", &a[i][j]);
+        printf("Invalid IP Address!\n");
+        return 0;
     }
 
-    printf("Enter starting vertex (0 to %d): ", n-1);
-    scanf("%d", &start);
+    printf("\nIP Address: %d.%d.%d.%d\n", a, b, c, d);
 
-    for(i = 0; i < n; i++)
-        visited[i] = 0;
-
-    printf("DFS: ");
-    DFS(start);
-
-    printf("\nBFS: ");
-    BFS(start);
+    if (a >= 1 && a <= 126)
+    {
+        printf("Class: A\n");
+        printf("Default Subnet Mask: 255.0.0.0\n");
+        printf("Network Bits: 8\nHost Bits: 24\n");
+    }
+    else if (a == 127)
+    {
+        printf("Class: A (Loopback Range)\n");
+    }
+    else if (a >= 128 && a <= 191)
+    {
+        printf("Class: B\n");
+        printf("Default Subnet Mask: 255.255.0.0\n");
+        printf("Network Bits: 16\nHost Bits: 16\n");
+    }
+    else if (a >= 192 && a <= 223)
+    {
+        printf("Class: C\n");
+        printf("Default Subnet Mask: 255.255.255.0\n");
+        printf("Network Bits: 24\nHost Bits: 8\n");
+    }
+    else if (a >= 224 && a <= 239)
+    {
+        printf("Class: D (Multicast)\n");
+    }
+    else
+    {
+        printf("Class: E (Experimental/Reserved)\n");
+    }
 
     return 0;
 }
 ```
 
-### Output
+### Sample Output
 
 ```text
-Enter number of vertices: 4
-Enter adjacency matrix:
-0 1 1 0
-1 0 0 1
-1 0 0 1
-0 1 1 0
+Enter IP Address (e.g. 192.168.1.10): 192.168.1.10
 
-Enter starting vertex (0 to 3): 0
-DFS: 0 1 3 2
-BFS: 0 1 2 3
+IP Address: 192.168.1.10
+Class: C
+Default Subnet Mask: 255.255.255.0
+Network Bits: 24
+Host Bits: 8
 ```
 
 ---
 
+## 7. Classless IP Addressing (CIDR)
+
+**Aim:** Implement Classless IP Addressing using CIDR notation.
+
+### C Program
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+#include <inttypes.h>
+
+int main()
+{
+    unsigned int a, b, c, d, prefix;
+    uint32_t ip, mask, network, broadcast;
+    uint64_t totalHosts;
+
+    printf("Enter IP Address (e.g. 192.168.1.10): ");
+    scanf("%u.%u.%u.%u", &a, &b, &c, &d);
+
+    printf("Enter CIDR Prefix (0-32): ");
+    scanf("%u", &prefix);
+
+    if (a > 255 || b > 255 || c > 255 ||
+        d > 255 || prefix > 32)
+    {
+        printf("Invalid IP Address or Prefix!\n");
+        return 0;
+    }
+
+    ip = ((uint32_t)a << 24) |
+         ((uint32_t)b << 16) |
+         ((uint32_t)c << 8) | d;
+
+    if (prefix == 0)
+        mask = 0;
+    else
+        mask = UINT32_MAX << (32 - prefix);
+
+    network = ip & mask;
+    broadcast = network | (~mask);
+
+    totalHosts = UINT64_C(1) << (32 - prefix);
+
+    printf("\n--- CLASSLESS IP ADDRESSING ---\n");
+
+    printf("IP Address        : %u.%u.%u.%u\n",
+           a, b, c, d);
+
+    printf("CIDR Prefix       : /%u\n", prefix);
+
+    printf("Subnet Mask       : %" PRIu32 ".%" PRIu32
+           ".%" PRIu32 ".%" PRIu32 "\n",
+           (mask >> 24) & 255,
+           (mask >> 16) & 255,
+           (mask >> 8) & 255,
+           mask & 255);
+
+    printf("Network Address   : %" PRIu32 ".%" PRIu32
+           ".%" PRIu32 ".%" PRIu32 "\n",
+           (network >> 24) & 255,
+           (network >> 16) & 255,
+           (network >> 8) & 255,
+           network & 255);
+
+    printf("Broadcast Address : %" PRIu32 ".%" PRIu32
+           ".%" PRIu32 ".%" PRIu32 "\n",
+           (broadcast >> 24) & 255,
+           (broadcast >> 16) & 255,
+           (broadcast >> 8) & 255,
+           broadcast & 255);
+
+    printf("Total Addresses   : %" PRIu64 "\n", totalHosts);
+
+    if (prefix <= 30)
+        printf("Usable Host Addresses: %" PRIu64 "\n",
+               totalHosts - 2);
+    else if (prefix == 31)
+        printf("Usable Addresses: 2 (Point-to-Point)\n");
+    else
+        printf("Usable Addresses: 1\n");
+
+    return 0;
+}
+```
+
+### Sample Output
+
+```text
+Enter IP Address (e.g. 192.168.1.10): 192.168.1.10
+Enter CIDR Prefix (0-32): 24
+
+--- CLASSLESS IP ADDRESSING ---
+IP Address        : 192.168.1.10
+CIDR Prefix       : /24
+Subnet Mask       : 255.255.255.0
+Network Address   : 192.168.1.0
+Broadcast Address : 192.168.1.255
+Total Addresses   : 256
+Usable Host Addresses: 254
+```
+
+---
+
+## 8. Sliding Window Protocol
+
+**Aim:** Write a C program to simulate the Sliding Window Protocol.
+
+### C Program
+
+```c
+#include <stdio.h>
+
+int main()
+{
+    int frames, window, i, j;
+
+    printf("Enter the number of frames: ");
+    scanf("%d", &frames);
+
+    printf("Enter the window size: ");
+    scanf("%d", &window);
+
+    if (frames <= 0 || window <= 0)
+    {
+        printf("Invalid input!\n");
+        return 0;
+    }
+
+    printf("\n--- SLIDING WINDOW PROTOCOL ---\n");
+
+    i = 1;
+
+    while (i <= frames)
+    {
+        printf("\nSending frames:\n");
+
+        for (j = i; j < i + window && j <= frames; j++)
+        {
+            printf("Sender: Sending Frame %d\n", j);
+        }
+
+        for (j = i; j < i + window && j <= frames; j++)
+        {
+            printf("Receiver: ACK %d received\n", j);
+        }
+
+        printf("Window slides forward.\n");
+
+        i = i + window;
+    }
+
+    printf("\nAll frames transmitted successfully!\n");
+
+    return 0;
+}
+```
+
+### Sample Output
+
+```text
+Enter the number of frames: 5
+Enter the window size: 3
+
+--- SLIDING WINDOW PROTOCOL ---
+
+Sending frames:
+Sender: Sending Frame 1
+Sender: Sending Frame 2
+Sender: Sending Frame 3
+Receiver: ACK 1 received
+Receiver: ACK 2 received
+Receiver: ACK 3 received
+Window slides forward.
+
+Sending frames:
+Sender: Sending Frame 4
+Sender: Sending Frame 5
+Receiver: ACK 4 received
+Receiver: ACK 5 received
+Window slides forward.
+
+All frames transmitted successfully!
+```
+
+---
+
+## 9. TCP Client-Server Application
+
+**Aim:** Implement TCP Client-Server Communication using Socket Programming.
+
+### Program 1: TCP Server
+
+```c
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+
+int main()
+{
+    int server_fd, client_fd;
+    struct sockaddr_in server, client;
+    char buffer[1024];
+    socklen_t len = sizeof(client);
+    int n;
+
+    server_fd = socket(AF_INET, SOCK_STREAM, 0);
+
+    if (server_fd < 0)
+    {
+        perror("Socket creation failed");
+        return 1;
+    }
+
+    memset(&server, 0, sizeof(server));
+
+    server.sin_family = AF_INET;
+    server.sin_addr.s_addr = INADDR_ANY;
+    server.sin_port = htons(8080);
+
+    if (bind(server_fd, (struct sockaddr *)&server,
+             sizeof(server)) < 0)
+    {
+        perror("Bind failed");
+        close(server_fd);
+        return 1;
+    }
+
+    listen(server_fd, 5);
+
+    printf("TCP Server is waiting for connection...\n");
+
+    client_fd = accept(server_fd,
+                       (struct sockaddr *)&client, &len);
+
+    if (client_fd < 0)
+    {
+        perror("Accept failed");
+        close(server_fd);
+        return 1;
+    }
+
+    printf("Client connected successfully!\n");
+
+    int total = 0;
+
+    while ((n = recv(client_fd, buffer + total,
+                     sizeof(buffer) - 1 - total, 0)) > 0)
+    {
+        total += n;
+
+        if (total == sizeof(buffer) - 1)
+            break;
+    }
+
+    buffer[total] = '\0';
+
+    printf("Message from client: %s\n", buffer);
+
+    strcpy(buffer, "Hello Client! Message received.");
+
+    send(client_fd, buffer, strlen(buffer), 0);
+
+    printf("Reply sent to client.\n");
+
+    close(client_fd);
+    close(server_fd);
+
+    return 0;
+}
+```
+
+### Program 2: TCP Client
+
+```c
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+
+int main()
+{
+    int sock;
+    struct sockaddr_in server;
+    char buffer[1024];
+    int n;
+
+    sock = socket(AF_INET, SOCK_STREAM, 0);
+
+    if (sock < 0)
+    {
+        perror("Socket creation failed");
+        return 1;
+    }
+
+    memset(&server, 0, sizeof(server));
+
+    server.sin_family = AF_INET;
+    server.sin_port = htons(8080);
+    server.sin_addr.s_addr = inet_addr("127.0.0.1");
+
+    if (connect(sock, (struct sockaddr *)&server,
+                sizeof(server)) < 0)
+    {
+        perror("Connection failed");
+        close(sock);
+        return 1;
+    }
+
+    printf("Connected to TCP Server.\n");
+
+    strcpy(buffer, "Hello Server!");
+
+    send(sock, buffer, strlen(buffer), 0);
+
+    printf("Message sent to server.\n");
+
+    shutdown(sock, SHUT_WR);
+
+    memset(buffer, 0, sizeof(buffer));
+
+    n = recv(sock, buffer, sizeof(buffer) - 1, 0);
+
+    if (n > 0)
+        buffer[n] = '\0';
+
+    printf("Reply from server: %s\n", buffer);
+
+    close(sock);
+
+    return 0;
+}
+```
+
+### Sample Output
+
+**Terminal 1 – TCP Server**
+
+```text
+TCP Server is waiting for connection...
+Client connected successfully!
+Message from client: Hello Server!
+Reply sent to client.
+```
+
+**Terminal 2 – TCP Client**
+
+```text
+Connected to TCP Server.
+Message sent to server.
+Reply from server: Hello Client! Message received.
+```
+
+### How to Run
+
+1. Save the programs as `server.c` and `client.c`.
+2. Compile both programs:
+
+```bash
+gcc server.c -o server
+gcc client.c -o client
+```
+
+3. Open Terminal 1 and run:
+
+```bash
+./server
+```
+
+4. Open Terminal 2 and run:
+
+```bash
+./client
+```
+
+---
+
+## 10. UDP Client-Server Application
+
+**Aim:** Implement UDP Client-Server Communication using Socket Programming.
+
+### Program 1: UDP Server
+
+```c
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+
+int main()
+{
+    int sock;
+    struct sockaddr_in server, client;
+    char buffer[1024];
+    socklen_t len = sizeof(client);
+    int n;
+
+    sock = socket(AF_INET, SOCK_DGRAM, 0);
+
+    if (sock < 0)
+    {
+        perror("Socket creation failed");
+        return 1;
+    }
+
+    memset(&server, 0, sizeof(server));
+
+    server.sin_family = AF_INET;
+    server.sin_addr.s_addr = INADDR_ANY;
+    server.sin_port = htons(8081);
+
+    if (bind(sock, (struct sockaddr *)&server,
+             sizeof(server)) < 0)
+    {
+        perror("Bind failed");
+        close(sock);
+        return 1;
+    }
+
+    printf("UDP Server is waiting for message...\n");
+
+    memset(buffer, 0, sizeof(buffer));
+
+    n = recvfrom(sock, buffer, sizeof(buffer) - 1, 0,
+                 (struct sockaddr *)&client, &len);
+
+    if (n < 0)
+    {
+        perror("Receive failed");
+        close(sock);
+        return 1;
+    }
+
+    buffer[n] = '\0';
+
+    printf("Message from client: %s\n", buffer);
+
+    strcpy(buffer, "Hello Client! UDP message received.");
+
+    sendto(sock, buffer, strlen(buffer), 0,
+           (struct sockaddr *)&client, len);
+
+    printf("Reply sent to client.\n");
+
+    close(sock);
+
+    return 0;
+}
+```
+
+### Program 2: UDP Client
+
+```c
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+
+int main()
+{
+    int sock;
+    struct sockaddr_in server;
+    char buffer[1024];
+    socklen_t len = sizeof(server);
+    int n;
+
+    sock = socket(AF_INET, SOCK_DGRAM, 0);
+
+    if (sock < 0)
+    {
+        perror("Socket creation failed");
+        return 1;
+    }
+
+    memset(&server, 0, sizeof(server));
+
+    server.sin_family = AF_INET;
+    server.sin_port = htons(8081);
+    server.sin_addr.s_addr = inet_addr("127.0.0.1");
+
+    strcpy(buffer, "Hello UDP Server!");
+
+    sendto(sock, buffer, strlen(buffer), 0,
+           (struct sockaddr *)&server, len);
+
+    printf("Message sent to UDP Server.\n");
+
+    memset(buffer, 0, sizeof(buffer));
+
+    n = recvfrom(sock, buffer, sizeof(buffer) - 1, 0,
+                 (struct sockaddr *)&server, &len);
+
+    if (n < 0)
+    {
+        perror("Receive failed");
+        close(sock);
+        return 1;
+    }
+
+    buffer[n] = '\0';
+
+    printf("Reply from server: %s\n", buffer);
+
+    close(sock);
+
+    return 0;
+}
+```
+
+### Sample Output
+
+**Terminal 1 – UDP Server**
+
+```text
+UDP Server is waiting for message...
+Message from client: Hello UDP Server!
+Reply sent to client.
+```
+
+**Terminal 2 – UDP Client**
+
+```text
+Message sent to UDP Server.
+Reply from server: Hello Client! UDP message received.
+```
+
+### How to Run
+
+1. Save as `udp_server.c` and `udp_client.c`.
+2. Compile both programs:
+
+```bash
+gcc udp_server.c -o udp_server
+gcc udp_client.c -o udp_client
+```
+
+3. Open Terminal 1:
+
+```bash
+./udp_server
+```
+
+4. Open Terminal 2:
+
+```bash
+./udp_client
+```
